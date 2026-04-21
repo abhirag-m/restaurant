@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Dashboard Client Action -->
+    <record id="action_custom_dashboard" model="ir.actions.client">
+        <field name="name">Professional Dashboard</field>
+        <field name="tag">custom_dashboard</field>
+        <field name="target">main</field>
+    </record>
+
+    <!-- OWL Component Template -->
+    <template id="custom_dashboard_template" name="Custom Dashboard">
+        <t t-name="custom_dashboard.Dashboard">
+            <div class="o_custom_dashboard">
+
+                <!-- Header -->
+                <div class="dashboard-header">
+                    <div class="header-left">
+                        <div class="header-greeting">
+                            <span class="greeting-text" t-esc="state.greeting"/>
+                            <span class="greeting-name" t-esc="state.userName"/>
+                        </div>
+                        <div class="header-date" t-esc="state.currentDate"/>
+                    </div>
+                    <div class="header-right">
+                        <div class="header-badge">
+                            <i class="fa fa-map-marker"/> UAE
+                        </div>
+                        <div class="header-currency">AED</div>
+                        <button class="btn-refresh" t-on-click="loadDashboard">
+                            <i class="fa fa-refresh" t-att-class="state.loading ? 'fa-spin' : ''"/>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div t-if="state.loading" class="dashboard-loading">
+                    <div class="loading-spinner">
+                        <div class="spinner-ring"/>
+                        <div class="spinner-ring"/>
+                        <div class="spinner-ring"/>
+                    </div>
+                    <p>Loading dashboard data...</p>
+                </div>
+
+                <div t-else="" class="dashboard-body">
+
+                    <!-- ===== ROW 1: Primary KPI Cards ===== -->
+                    <div class="kpi-section">
+                        <div class="section-title">
+                            <i class="fa fa-tachometer"/> Key Performance Indicators
+                        </div>
+                        <div class="kpi-grid">
+
+                            <!-- Sales Revenue -->
+                            <div class="kpi-card kpi-sales" t-on-click="() => this.navigateTo('sale.action_quotations_with_onboarding')">
+                                <div class="kpi-icon-wrap">
+                                    <i class="fa fa-line-chart"/>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-label">Monthly Sales</div>
+                                    <div class="kpi-value">
+                                         <t t-esc="formatAmount(state.data.sales.this_month_sales)"/>
+                                    </div>
+                                    <div class="kpi-footer">
+                                        <span t-att-class="state.data.sales.growth >= 0 ? 'trend-up' : 'trend-down'">
+                                            <i t-att-class="state.data.sales.growth >= 0 ? 'fa fa-arrow-up' : 'fa fa-arrow-down'"/>
+                                            <t t-esc="Math.abs(state.data.sales.growth)"/>% vs last month
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="kpi-sub-stats">
+                                    <div class="sub-stat">
+                                        <span class="sub-val" t-esc="state.data.sales.confirmed_orders"/>
+                                        <span class="sub-lbl">Orders</span>
+                                    </div>
+                                    <div class="sub-stat">
+                                        <span class="sub-val" t-esc="state.data.sales.pending_quotes"/>
+                                        <span class="sub-lbl">Quotes</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payables -->
+                            <div class="kpi-card kpi-payable" t-on-click="() => this.navigateTo('account.action_move_in_invoice_type')">
+                                <div class="kpi-icon-wrap">
+                                    <i class="fa fa-credit-card"/>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-label">Payables</div>
+                                    <div class="kpi-value">
+                                         <t t-esc="formatAmount(state.data.accounting.total_payable)"/>
+                                    </div>
+                                    <div class="kpi-footer">
+                                        <span class="trend-neutral">
+                                            <i class="fa fa-shopping-bag"/>
+                                            <t t-esc="state.data.purchase.bills_to_pay"/> Bills Pending
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="kpi-sub-stats">
+                                    <div class="sub-stat">
+                                        <span class="sub-val" t-esc="state.data.purchase.approved_po"/>
+                                        <span class="sub-lbl">POs</span>
+                                    </div>
+                                    <div class="sub-stat">
+                                        <span class="sub-val" t-esc="state.data.purchase.pending_po"/>
+                                        <span class="sub-lbl">Draft</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Stock Value -->
+                            <div class="kpi-card kpi-inventory" t-on-click="() => this.navigateTo('stock.product_template_action_product')">
+                                <div class="kpi-icon-wrap">
+                                    <i class="fa fa-cubes"/>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-label">Stock Value</div>
+                                    <div class="kpi-value">
+                                         <t t-esc="formatAmount(state.data.inventory.stock_value)"/>
+                                    </div>
+                                    <div class="kpi-footer">
+                                        <span t-att-class="state.data.inventory.low_stock > 0 ? 'trend-warn' : 'trend-neutral'">
+                                            <i class="fa fa-warning"/>
+                                            <t t-esc="state.data.inventory.low_stock"/> Low Stock
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="kpi-sub-stats">
+                                    <div class="sub-stat">
+                                        <span class="sub-val" t-esc="state.data.inventory.total_products"/>
+                                        <span class="sub-lbl">Products</span>
+                                    </div>
+                                    <div class="sub-stat">
+                                        <span class="sub-val" t-esc="state.data.inventory.out_of_stock"/>
+                                        <span class="sub-lbl">Out</span>
+                                    </div>
+                                </div>
+                            </div>
+
+<!--                            &lt;!&ndash; CRM Pipeline &ndash;&gt;-->
+<!--                            <div class="kpi-card kpi-crm" t-on-click="() => this.navigateTo('crm.crm_lead_all_leads')">-->
+<!--                                <div class="kpi-icon-wrap">-->
+<!--                                    <i class="fa fa-funnel"/>-->
+<!--                                </div>-->
+<!--                                <div class="kpi-content">-->
+<!--                                    <div class="kpi-label">Pipeline Value</div>-->
+<!--                                    <div class="kpi-value">-->
+<!--                                         <t t-esc="formatAmount(state.data.crm.pipeline_value)"/>-->
+<!--                                    </div>-->
+<!--                                    <div class="kpi-footer">-->
+<!--                                        <span class="trend-up">-->
+<!--                                            <i class="fa fa-trophy"/>-->
+<!--                                            <t t-esc="state.data.crm.won_this_month"/> Won this month-->
+<!--                                        </span>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="kpi-sub-stats">-->
+<!--                                    <div class="sub-stat">-->
+<!--                                        <span class="sub-val" t-esc="state.data.crm.total_leads"/>-->
+<!--                                        <span class="sub-lbl">Leads</span>-->
+<!--                                    </div>-->
+<!--                                    <div class="sub-stat">-->
+<!--                                        <span class="sub-val" t-esc="state.data.crm.total_opportunities"/>-->
+<!--                                        <span class="sub-lbl">Opps</span>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+                            <!-- HR -->
+<!--                            <div class="kpi-card kpi-hr" t-on-click="() => this.navigateTo('hr.open_view_employee_list_my')">-->
+<!--                                <div class="kpi-icon-wrap">-->
+<!--                                    <i class="fa fa-users"/>-->
+<!--                                </div>-->
+<!--                                <div class="kpi-content">-->
+<!--                                    <div class="kpi-label">Total Employees</div>-->
+<!--                                    <div class="kpi-value" t-esc="state.data.hr.total_employees"/>-->
+<!--                                    <div class="kpi-footer">-->
+<!--                                        <span class="trend-neutral">-->
+<!--                                            <i class="fa fa-plane"/>-->
+<!--                                            <t t-esc="state.data.hr.on_leave"/> On Leave Today-->
+<!--                                        </span>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="kpi-sub-stats">-->
+<!--                                    <div class="sub-stat">-->
+<!--                                        <span class="sub-val" t-esc="state.data.hr.new_this_month"/>-->
+<!--                                        <span class="sub-lbl">New</span>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+                        </div>
+                    </div>
+
+                    <!-- ===== ROW 2: Chart + Activity ===== -->
+                    <div class="main-content-grid">
+
+                        <!-- Sales Chart -->
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fa fa-bar-chart"/> Revenue Trend (6 Months)
+                                </div>
+                                <div class="card-badge"></div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="salesChart" width="100%" height="280"/>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity Feed -->
+                        <div class="activity-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fa fa-clock-o"/> Recent Activity
+                                </div>
+                                <span class="badge-count" t-esc="state.data.activity.length"/>
+                            </div>
+                            <div class="activity-list">
+                                <t t-foreach="state.data.activity" t-as="item" t-key="item_index">
+                                    <div class="activity-item">
+                                        <div t-att-class="'activity-icon icon-' + item.type">
+                                            <i t-att-class="'fa ' + item.icon"/>
+                                        </div>
+                                        <div class="activity-details">
+                                            <div class="activity-title" t-esc="item.title"/>
+                                            <div class="activity-sub" t-esc="item.subtitle"/>
+                                        </div>
+                                        <div class="activity-right">
+                                            <div class="activity-amount"> <t t-esc="formatAmountShort(item.amount)"/></div>
+                                            <div class="activity-date" t-esc="item.date"/>
+                                        </div>
+                                    </div>
+                                </t>
+                                <div t-if="state.data.activity.length === 0" class="no-activity">
+                                    <i class="fa fa-inbox"/> No recent activity
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ===== ROW 3: Quick Stats Row ===== -->
+<!--                    <div class="stats-row">-->
+
+<!--                        <div class="stat-pill stat-ytd">-->
+<!--                            <i class="fa fa-calendar"/>-->
+<!--                            <div class="stat-pill-content">-->
+<!--                                <span class="stat-pill-label">YTD Revenue</span>-->
+<!--                                <span class="stat-pill-value"> <t t-esc="formatAmount(state.data.sales.ytd_revenue)"/></span>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                        <div class="stat-pill stat-purchase">-->
+<!--                            <i class="fa fa-truck"/>-->
+<!--                            <div class="stat-pill-content">-->
+<!--                                <span class="stat-pill-label">Month Purchases</span>-->
+<!--                                <span class="stat-pill-value"> <t t-esc="formatAmount(state.data.purchase.this_month_total)"/></span>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                        <div class="stat-pill stat-overdue">-->
+<!--                            <i class="fa fa-exclamation-triangle"/>-->
+<!--                            <div class="stat-pill-content">-->
+<!--                                <span class="stat-pill-label">Overdue Invoices</span>-->
+<!--                                <span class="stat-pill-value" t-esc="state.data.accounting.overdue_invoices"/>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                        <div class="stat-pill stat-out-stock">-->
+<!--                            <i class="fa fa-ban"/>-->
+<!--                            <div class="stat-pill-content">-->
+<!--                                <span class="stat-pill-label">Out of Stock</span>-->
+<!--                                <span class="stat-pill-value" t-esc="state.data.inventory.out_of_stock"/>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                        <div class="stat-pill stat-opportunities">-->
+<!--                            <i class="fa fa-star"/>-->
+<!--                            <div class="stat-pill-content">-->
+<!--                                <span class="stat-pill-label">Open Opportunities</span>-->
+<!--                                <span class="stat-pill-value" t-esc="state.data.crm.total_opportunities"/>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                    </div>-->
+
+                    <!-- Footer -->
+                    <div class="dashboard-footer">
+                        <span>Professional Dashboard • Odoo 18 • UAE Edition</span>
+                        <span>Last updated: <t t-esc="state.lastUpdated"/></span>
+                    </div>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

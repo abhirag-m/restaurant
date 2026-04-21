@@ -1,0 +1,30 @@
+// variables.scss
+// These are fallback values. The actual values are injected dynamically by JS to :root.
+
+:root {
+    --custom-primary: #7e22ce;
+    --custom-secondary: #f3f4f6;
+    --custom-accent: #10b981;
+    --custom-navbar-hover: rgba(255, 255, 255, 0.1);
+    --custom-button-hover: #6b21a8;
+    --custom-border-radius: 8px;
+    --custom-card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --custom-font-family: 'Inter', 'Roboto', sans-serif;
+}
+
+// Map standard Bootstrap/Odoo SCSS variables to our custom CSS variables 
+// wherever possible to blanket-style standard components.
+$primary: var(--custom-primary);
+$secondary: var(--custom-secondary);
+$info: var(--custom-accent);
+
+$border-radius: var(--custom-border-radius);
+$border-radius-lg: var(--custom-border-radius);
+$border-radius-sm: var(--custom-border-radius);
+
+$font-family-sans-serif: var(--custom-font-family);
+$font-family-base: var(--custom-font-family);
+
+// Standard shadows
+$box-shadow: var(--custom-card-shadow);
+$box-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);

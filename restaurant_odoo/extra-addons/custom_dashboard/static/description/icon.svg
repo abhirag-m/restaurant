@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <rect width="96" height="96" rx="18" fill="#1e293b"/>
+  <!-- Grid squares -->
+  <rect x="12" y="12" width="32" height="32" rx="6" fill="#1E88E5" opacity="0.9"/>
+  <rect x="52" y="12" width="32" height="32" rx="6" fill="#00BFA5" opacity="0.9"/>
+  <rect x="12" y="52" width="32" height="32" rx="6" fill="#7C3AED" opacity="0.9"/>
+  <rect x="52" y="52" width="32" height="32" rx="6" fill="#F59E0B" opacity="0.9"/>
+  <!-- Chart line on blue square -->
+  <polyline points="17,38 24,28 31,32 39,20" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dollar on green square -->
+  <text x="68" y="34" font-size="18" font-family="Arial" font-weight="bold" fill="white" text-anchor="middle">₺</text>
+  <!-- Bars on purple square -->
+  <rect x="18" y="68" width="5" height="10" rx="1" fill="white" opacity="0.9"/>
+  <rect x="26" y="63" width="5" height="15" rx="1" fill="white" opacity="0.9"/>
+  <rect x="34" y="58" width="5" height="20" rx="1" fill="white" opacity="0.9"/>
+  <!-- Users on yellow square -->
+  <circle cx="65" cy="66" r="5" fill="white" opacity="0.9"/>
+  <circle cx="76" cy="66" r="5" fill="white" opacity="0.9"/>
+  <path d="M57 80 Q65 74 73 80" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M68 80 Q76 74 84 80" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</svg>

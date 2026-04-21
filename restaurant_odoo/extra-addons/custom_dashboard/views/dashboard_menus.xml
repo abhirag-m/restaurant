@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Client Action (must be defined BEFORE the menuitem that references it) -->
+    <record id="action_custom_dashboard" model="ir.actions.client">
+        <field name="name">Professional Dashboard</field>
+        <field name="tag">custom_dashboard</field>
+        <field name="target">main</field>
+    </record>
+
+    <!-- Main Dashboard Menu -->
+    <menuitem
+        id="menu_custom_dashboard_root"
+        name="Dashboard"
+        sequence="1"
+        web_icon="custom_dashboard,static/description/icon.png"
+    />
+
+    <menuitem
+        id="menu_custom_dashboard_main"
+        name="Overview"
+        parent="menu_custom_dashboard_root"
+        action="action_custom_dashboard"
+        sequence="1"
+    />
+
+</odoo>
