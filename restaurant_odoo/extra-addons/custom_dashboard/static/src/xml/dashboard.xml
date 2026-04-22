@@ -1,451 +1,230 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
+    <t t-name="custom_dashboard.CustomDashboard">
+        <div class="custom_dashboard_main">
+            <!-- Animated Background Shapes -->
+            <div class="bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
 
-    <t t-name="custom_dashboard.Dashboard">
-        <div class="o_custom_dashboard">
-
-            <!-- Header -->
-            <div class="dashboard-header">
-                <div class="header-left">
-                    <div class="header-greeting">
-                        <span class="greeting-text" t-esc="state.greeting"/>
-                        <span class="greeting-name" t-esc="state.userName"/>
+            <div class="dashboard-content-wrapper">
+                <!-- SIDEBAR -->
+                <aside class="sidebar">
+                    <div class="brand">
+                        <div class="brand-logo">R</div>
+                        <div class="brand-text">Restro<span style="color:var(--accent-primary)">Pro</span></div>
                     </div>
-                    <div class="header-date" t-esc="state.currentDate"/>
-                </div>
+                    
+                    <div class="nav-menu">
+                        <div class="nav-item active"><i class="fa fa-home"/> Overview</div>
+                        <div class="nav-item"><i class="fa fa-desktop"/> POS Terminal</div>
+                        <div class="nav-item"><i class="fa fa-line-chart"/> Sales &amp; Finance</div>
+                        <div class="nav-item"><i class="fa fa-th-large"/> Floor Plan</div>
+                        <div class="nav-item"><i class="fa fa-fire"/> Kitchen (KDS)</div>
+                        <div class="nav-item"><i class="fa fa-book"/> Menu Items</div>
+                        <div class="nav-item"><i class="fa fa-users"/> Staff</div>
+                        <div class="nav-item"><i class="fa fa-cog"/> Settings</div>
+                    </div>
+                </aside>
 
-                <div class="header-right">
-
-                    <!-- Date Filter Buttons -->
-                    <div class="date-filter-compact">
-
-                        <!-- Day -->
-                        <div class="picker-wrap">
-                            <button t-att-class="'btn-period ' + (state.filterPeriod === 'day' ? 'active' : '')"
-                                    t-on-click="() => this.triggerPicker('dayInput')">
-                                <t t-if="state.dayLabel" t-esc="state.dayLabel"/>
-                                <t t-else="">Day</t>
-                            </button>
-                            <input type="date" id="dayInput" class="hidden-picker"
-                                   t-on-change="(e) => this.onDayPicked(e)"/>
+                <!-- MAIN AREA -->
+                <main class="main-area">
+                    <!-- HEADER -->
+                    <header class="top-header">
+                        <div>
+                            <h1 class="page-title">Command Center</h1>
+                            <div class="page-subtitle"><i class="fa fa-clock-o mr-1"/> <t t-esc="state.liveTime"/> • Downtown Branch</div>
                         </div>
-
-                        <!-- Month -->
-                        <div class="picker-wrap">
-                            <button t-att-class="'btn-period ' + (state.filterPeriod === 'month' ? 'active' : '')"
-                                    t-on-click="() => this.toggleMonthPicker()">
-                                <t t-if="state.monthLabel" t-esc="state.monthLabel"/>
-                                <t t-else="">Month</t>
-                            </button>
-
-                            <div t-if="state.showMonthPicker" class="month-year-dropdown">
-                                <div class="month-year-header">
-                                    <t t-if="state.monthLabel" t-esc="state.monthLabel"/>
-                                    <t t-else="">Select Month</t>
-                                    <i class="fa fa-chevron-up" t-on-click="() => this.toggleMonthPicker()"/>
+                        
+                        <div class="header-actions">
+                            <div class="search-wrapper">
+                                <i class="fa fa-search"/>
+                                <input type="text" class="search-input" placeholder="Search orders, tables, or menu..." />
+                            </div>
+                            
+                            <div class="action-icon">
+                                <i class="fa fa-bell-o"/>
+                                <span class="badge-dot"></span>
+                            </div>
+                            
+                            <div class="user-profile">
+                                <div class="user-info" style="text-align: right;">
+                                    <span class="user-name">Sarah Jenkins</span>
+                                    <span class="user-role">General Manager</span>
                                 </div>
-                                <div class="month-year-body">
-                                    <!-- Month Column -->
-                                    <div class="scroll-col">
-                                        <button class="scroll-arrow"
-                                                t-on-click="() => this.prevMonth()">&#8963;</button>
-                                        <div class="scroll-items">
-                                            <t t-foreach="state.visibleMonths" t-as="m" t-key="m.value">
-                                                <div t-att-class="'scroll-item ' + (state.pickerMonth === m.value ? 'selected' : '')"
-                                                     t-on-click="() => this.selectPickerMonth(m.value)">
-                                                    <t t-esc="m.short"/>
-                                                </div>
-                                            </t>
-                                        </div>
-                                        <button class="scroll-arrow"
-                                                t-on-click="() => this.nextMonth()">&#8964;</button>
-                                    </div>
-                                    <!-- Year Column -->
-                                    <div class="scroll-col">
-                                        <button class="scroll-arrow"
-                                                t-on-click="() => this.prevPickerYear()">&#8963;</button>
-                                        <div class="scroll-items">
-                                            <t t-foreach="state.visibleYears" t-as="y" t-key="y">
-                                                <div t-att-class="'scroll-item ' + (state.pickerYear === y ? 'selected' : '')"
-                                                     t-on-click="() => this.selectPickerYear(y)">
-                                                    <t t-esc="y"/>
-                                                </div>
-                                            </t>
-                                        </div>
-                                        <button class="scroll-arrow"
-                                                t-on-click="() => this.nextPickerYear()">&#8964;</button>
-                                    </div>
-                                </div>
-                                <!-- Done Button -->
-                                <div class="month-picker-footer">
-                                    <button class="btn-picker-done"
-                                            t-on-click="() => this._applyMonthYearSelection()">
-                                        Done
-                                    </button>
-                                </div>
+                                <img src="/web/static/img/user_menu_avatar.png" alt="User" class="avatar"/>
                             </div>
                         </div>
+                    </header>
 
-                        <!-- Year -->
-                        <div class="picker-wrap">
-                            <button t-att-class="'btn-period ' + (state.filterPeriod === 'year' ? 'active' : '')"
-                                    t-on-click="() => this.toggleYearPicker()">
-                                <t t-if="state.yearLabel" t-esc="state.yearLabel"/>
-                                <t t-else="">Year</t>
-                            </button>
-                            <div t-if="state.showYearPicker" class="year-dropdown">
-                                <t t-foreach="state.yearList" t-as="y" t-key="y">
-                                    <div class="year-option" t-on-click="() => this.onYearPicked(y)">
-                                        <t t-esc="y"/>
+                    <!-- KPI GRID -->
+                    <div class="kpi-grid">
+                        <div class="glass-panel kpi-card">
+                            <div class="kpi-top">
+                                <span class="kpi-label">Today's Revenue</span>
+                                <div class="kpi-icon-wrap"><i class="fa fa-dollar"/></div>
+                            </div>
+                            <div class="kpi-value"><t t-esc="state.kpiData.revenue"/></div>
+                            <div class="kpi-trend trend-up">
+                                <i class="fa fa-arrow-up"/> 14.5% <span class="trend-text">vs yesterday</span>
+                            </div>
+                        </div>
+                        <div class="glass-panel kpi-card">
+                            <div class="kpi-top">
+                                <span class="kpi-label">Active Tables</span>
+                                <div class="kpi-icon-wrap" style="color:var(--status-free); background:rgba(59,130,246,0.1);"><i class="fa fa-cutlery"/></div>
+                            </div>
+                            <div class="kpi-value"><t t-esc="state.kpiData.active_tables"/> <span style="font-size:16px; color:var(--text-muted); font-weight:500;">/ 36</span></div>
+                            <div class="kpi-trend trend-text">
+                                78% occupancy rate
+                            </div>
+                        </div>
+                        <div class="glass-panel kpi-card">
+                            <div class="kpi-top">
+                                <span class="kpi-label">Total Orders</span>
+                                <div class="kpi-icon-wrap" style="color:var(--status-res); background:rgba(168,85,247,0.1);"><i class="fa fa-shopping-bag"/></div>
+                            </div>
+                            <div class="kpi-value"><t t-esc="state.kpiData.orders_count"/></div>
+                            <div class="kpi-trend trend-up">
+                                <i class="fa fa-arrow-up"/> 8% <span class="trend-text">vs yesterday</span>
+                            </div>
+                        </div>
+                        <div class="glass-panel kpi-card">
+                            <div class="kpi-top">
+                                <span class="kpi-label">Avg. Order Value</span>
+                                <div class="kpi-icon-wrap" style="color:var(--status-wait); background:rgba(245,158,11,0.1);"><i class="fa fa-line-chart"/></div>
+                            </div>
+                            <div class="kpi-value"><t t-esc="state.kpiData.avg_order"/></div>
+                            <div class="kpi-trend trend-down">
+                                <i class="fa fa-arrow-down"/> 2.1% <span class="trend-text">vs yesterday</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONTENT GRID (Map + Orders) -->
+                    <div class="content-grid">
+                        
+                        <!-- FLOOR MAP -->
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title">Live Floor Plan</div>
+                                <div class="panel-action">Manage Layout <i class="fa fa-angle-right ml-1"/></div>
+                            </div>
+                            
+                            <div class="floor-map-controls">
+                                <div class="zone-tabs">
+                                    <div class="zone-tab active">Main Dining</div>
+                                    <div class="zone-tab">Patio</div>
+                                    <div class="zone-tab">VIP Lounge</div>
+                                </div>
+                                <div class="legend">
+                                    <div class="legend-item"><div class="legend-dot" style="background:var(--status-free);"></div> Free</div>
+                                    <div class="legend-item"><div class="legend-dot" style="background:var(--status-occ);"></div> Occupied</div>
+                                    <div class="legend-item"><div class="legend-dot" style="background:var(--status-new);"></div> New</div>
+                                </div>
+                            </div>
+
+                            <div class="tables-container">
+                                <t t-foreach="[101,102,103,104,105,106,107,108,109,110,111,112,113,114]" t-as="n" t-key="n">
+                                    <div t-attf-class="restaurant-table #{n % 3 == 0 ? 'table-free' : n % 4 == 0 ? 'table-new' : 'table-occ'}">
+                                        <div class="table-num"><t t-esc="n"/></div>
+                                        <div class="table-seats"><i class="fa fa-user"/> <t t-esc="n % 2 == 0 ? '4' : '2'"/></div>
                                     </div>
                                 </t>
                             </div>
-                            <t t-if="state.dayLabel or state.monthLabel or state.yearLabel">
-                                <button class="btn-period btn-clear" t-on-click="() => this.clearFilter()">
-                                    <i class="fa fa-times"/>
-                                    Clear
-                                </button>
-                            </t>
                         </div>
 
-                    </div>
-
-                    <div class="header-badge">
-                        <i class="fa fa-map-marker"/>
-                        UAE
-                    </div>
-                    <div class="header-currency">AED</div>
-                    <button class="btn-refresh" t-on-click="loadDashboard">
-                        <i class="fa fa-refresh" t-att-class="state.loading ? 'fa-spin' : ''"/>
-                        Refresh
-                    </button>
-
-                </div>
-            </div>
-
-            <!-- Loading State -->
-            <div t-if="state.loading" class="dashboard-loading">
-                <div class="loading-spinner">
-                    <div class="spinner-ring"/>
-                    <div class="spinner-ring"/>
-                    <div class="spinner-ring"/>
-                </div>
-                <p>Loading dashboard data...</p>
-            </div>
-
-            <div t-else="" class="dashboard-body">
-
-                <!-- KPI Section -->
-                <div class="kpi-section">
-                    <div class="section-title">
-                        <i class="fa fa-tachometer"/>
-                        Key Performance Indicators
-                    </div>
-                    <div class="kpi-grid">
-
-
-                        <!-- Revenue -->
-                        <div class="kpi-card kpi-revenue"
-                             t-on-click="() => this.navigateToRevenue([
-                                ['state', '=', 'posted'],
-                                ['invoice_date', '&gt;=', state.dateFrom],
-                                ['invoice_date', '&lt;=', state.dateTo],
-                                '|',
-                                '&amp;', ['move_type', '=', 'out_invoice'], ['payment_state', 'in', ['paid', 'partial']],
-                                ['move_type', '=', 'out_refund']
-                            ])">
-                            <div class="kpi-icon-wrap"><i class="fa fa-line-chart"/></div>
-                            <div class="kpi-content">
-                                <div class="kpi-label">Revenue</div>
-                                <div class="kpi-value">
-                                    <t t-esc="formatAmount(state.data.sales.revenue)"/>
-                                </div>
-                                <div class="kpi-footer">
-                                    <span class="trend-neutral">
-                                        <i class="fa fa-minus-circle"/>
-                                        Sales - Returns
-                                    </span>
-                                </div>
+                        <!-- LIVE ORDERS -->
+                        <div class="glass-panel" style="display:flex; flex-direction:column;">
+                            <div class="panel-header">
+                                <div class="panel-title">Live Orders</div>
+                                <div class="panel-action">View All</div>
                             </div>
-                            <div class="kpi-sub-stats">
-                                <div class="sub-stat">
-                                    <span class="sub-val" t-esc="state.data.sales.confirmed_invoices"/>
-                                    <span class="sub-lbl">Sales</span>
-                                </div>
-                                <div class="sub-stat">
-                                    <span class="sub-val" t-esc="state.data.sales.sale_returns_count"/>
-                                    <span class="sub-lbl">Returns</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Monthly Sales -->
-                        <div class="kpi-card kpi-sales"
-                             t-on-click="() => this.navigateToInvoices([
-                                ['move_type', '=', 'out_invoice'],
-                                ['state', '=', 'posted'],
-                                ['payment_state', 'in', ['paid', 'partial']],
-                                ['invoice_date', '&gt;=', state.dateFrom],
-                                ['invoice_date', '&lt;=', state.dateTo]
-                             ])">
-                            <div class="kpi-icon-wrap"><i class="fa fa-line-chart"/></div>
-                            <div class="kpi-content">
-                                <div class="kpi-label">Sales</div>
-                                <div class="kpi-value">
-                                    <t t-esc="formatAmount(state.data.sales.this_month_sales)"/>
-                                </div>
-                                <div class="kpi-footer">
-                                    <span t-att-class="state.data.sales.growth >= 0 ? 'trend-up' : 'trend-down'">
-                                        <i t-att-class="state.data.sales.growth >= 0 ? 'fa fa-arrow-up' : 'fa fa-arrow-down'"/>
-                                        <t t-esc="Math.abs(state.data.sales.growth)"/>% vs last month
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="kpi-sub-stats">
-                                <div class="sub-stat">
-                                    <span class="sub-val" t-esc="state.data.sales.confirmed_invoices"/>
-                                    <span class="sub-lbl">Invoices</span>
-                                </div>
-                                <div class="sub-stat">
-                                    <span class="sub-val" t-esc="state.data.sales.draft_invoices"/>
-                                    <span class="sub-lbl">Drafts</span>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <!-- Sale Returns -->
-                        <div class="kpi-card kpi-returns"
-                             t-on-click="() => this.navigateToInvoices([
-                            ['move_type', '=', 'out_refund'],
-                            ['state', '=', 'posted'],
-                            ['invoice_date', '&gt;=', state.dateFrom],
-                            ['invoice_date', '&lt;=', state.dateTo]
-                            ])">
-                            <div class="kpi-icon-wrap"><i class="fa fa-undo"/></div>
-                            <div class="kpi-content">
-                                <div class="kpi-label">Sale Returns</div>
-                                <div class="kpi-value">
-                                    <t t-esc="formatAmount(state.data.accounting.total_sale_return)"/>
-                                </div>
-                                <div class="kpi-footer">
-                                    <span class="trend-down">
-                                        <i class="fa fa-arrow-down"/>
-                                        <t t-esc="state.data.accounting.sale_return_count"/>
-                                        Returns
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="kpi-sub-stats">
-                                <div class="sub-stat">
-                                    <span class="sub-val" t-esc="state.data.accounting.sale_return_count"/>
-                                    <span class="sub-lbl">Credit Notes</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Month Purchases -->
-                        <div class="kpi-card kpi-purchase"
-                             t-on-click="() => this.navigateToInvoices([
-                                ['move_type', '=', 'in_invoice'],
-                                ['state', '=', 'posted'],
-                                ['invoice_date', '&gt;=', state.dateFrom],
-                                ['invoice_date', '&lt;=', state.dateTo]
-                             ])">
-                            <div class="kpi-icon-wrap"><i class="fa fa-truck"/></div>
-                            <div class="kpi-content">
-                                <div class="kpi-label">Purchases</div>
-                                <div class="kpi-value">
-                                    <t t-esc="formatAmount(state.data.purchase.this_month_total)"/>
-                                </div>
-                                <div class="kpi-footer">
-                                    <span class="trend-neutral">
-                                        <i class="fa fa-shopping-bag"/>
-                                        <t t-esc="state.data.purchase.approved_po"/>
-                                        BILL'S
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="kpi-sub-stats">
-                                <div class="sub-stat">
-                                    <span class="sub-val" t-esc="state.data.purchase.bills_to_pay"/>
-                                    <span class="sub-lbl">Pending</span>
-                                </div>
-                                <div class="sub-stat">
-                                    <span class="sub-val" t-esc="state.data.purchase.pending_bill"/>
-                                    <span class="sub-lbl">Drafts</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Receivables -->
-                        <div class="kpi-card kpi-receivable"
-                             t-on-click="() => this.navigateToInvoices([
-                            ['move_type', '=', 'out_invoice'],
-                            ['state', '=', 'posted'],
-                            ['payment_state', 'in', ['not_paid', 'partial']],
-                            ['invoice_date', '&gt;=', state.dateFrom],
-                            ['invoice_date', '&lt;=', state.dateTo]
-                        ])">
-                        <div class="kpi-icon-wrap"><i class="fa fa-money"/></div>
-                            <div class="kpi-content">
-                                <div class="kpi-label">Receivables</div>
-                                <div class="kpi-value">
-                                    <t t-esc="formatAmount(state.data.accounting.total_receivable)"/>
-                                </div>
-                                <div class="kpi-footer">
-                                    <span t-att-class="state.data.accounting.overdue_invoices > 0 ? 'trend-down' : 'trend-neutral'">
-                                        <i class="fa fa-exclamation-circle"/>
-                                        <t t-esc="state.data.accounting.overdue_invoices"/>
-                                        Overdue
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="kpi-sub-stats">
-                                <div class="sub-stat">
-                                    <span class="sub-val">
-                                        <t t-esc="formatAmount(state.data.accounting.month_invoiced)"/>
-                                    </span>
-                                    <span class="sub-lbl">Invoiced</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Payables -->
-                        <div class="kpi-card kpi-payable"
-                             t-on-click="() => this.navigateToInvoices([
-                                ['move_type', '=', 'in_invoice'],
-                                ['state', '=', 'posted'],
-                                ['payment_state', 'in', ['not_paid', 'partial']],
-                                ['invoice_date', '&gt;=', state.dateFrom],
-                                ['invoice_date', '&lt;=', state.dateTo]
-                            ])">
-                            <div class="kpi-icon-wrap"><i class="fa fa-credit-card"/></div>
-                            <div class="kpi-content">
-                                <div class="kpi-label">Payables</div>
-                                <div class="kpi-value">
-                                    <t t-esc="formatAmount(state.data.accounting.total_payable)"/>
-                                </div>
-                                <div class="kpi-footer">
-                                    <span class="trend-neutral">
-                                        <i class="fa fa-shopping-bag"/>
-                                        <t t-esc="state.data.purchase.bills_to_pay"/>
-                                        Bills Pending
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="kpi-sub-stats">
-                                <div class="sub-stat">
-                                    <span class="sub-val" t-esc="state.data.purchase.approved_po"/>
-                                    <span class="sub-lbl">BILL'S</span>
-                                </div>
-                                <div class="sub-stat">
-                                    <span class="sub-val" t-esc="state.data.purchase.pending_bill"/>
-                                    <span class="sub-lbl">Draft</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Stock Value -->
-                        <div class="kpi-card kpi-inventory"
-                             t-on-click="() => this.navigateTo('stock.product_template_action_product')">
-                            <div class="kpi-icon-wrap"><i class="fa fa-cubes"/></div>
-                            <div class="kpi-content">
-                                <div class="kpi-label">Stock Value</div>
-                                <div class="kpi-value">
-                                    <t t-esc="formatAmount(state.data.inventory.stock_value)"/>
-                                </div>
-                                <div class="kpi-footer">
-                                    <span t-att-class="state.data.inventory.low_stock > 0 ? 'trend-warn' : 'trend-neutral'">
-                                        <i class="fa fa-warning"/>
-                                        <t t-esc="state.data.inventory.low_stock"/>
-                                        Low Stock
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="kpi-sub-stats">
-                                <div class="sub-stat">
-                                    <span class="sub-val" t-esc="state.data.inventory.total_products"/>
-                                    <span class="sub-lbl">Products</span>
-                                </div>
-                                <div class="sub-stat">
-                                    <span class="sub-val" t-esc="state.data.inventory.out_of_stock"/>
-                                    <span class="sub-lbl">Out</span>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Chart + Activity -->
-                <div class="main-content-grid">
-
-                    <div class="chart-card">
-                        <div class="card-header">
-                            <div class="card-title">
-                                <i class="fa fa-line-chart"/>
-                                <span t-esc="state.filterPeriod === 'day' ? 'Daily' : (state.filterPeriod === 'year' ? 'Yearly' : 'Monthly')"/>
-                                Trend
-                            </div>
-                            <div class="chart-view-toggle">
-                                <div t-att-class="'toggle-option ' + (state.chartView === 'revenue' ? 'active' : '')"
-                                     t-on-click="() => this.setChartView('revenue')">
-                                    Revenue
-                                </div>
-                                <div t-att-class="'toggle-option ' + (state.chartView === 'count' ? 'active' : '')"
-                                     t-on-click="() => this.setChartView('count')">
-                                    Invoices
-                                </div>
-                            </div>
-                        </div>
-                        <div class="chart-container">
-                            <canvas id="salesChart"/>
-                        </div>
-                    </div>
-
-                    <div class="activity-card">
-                        <div class="card-header">
-                            <div class="card-title">
-                                <i class="fa fa-users"/>
-                                Top Customers
-                            </div>
-                            <span class="badge-count" t-esc="state.data.activity.length"/>
-                        </div>
-                        <div class="activity-list">
-                            <t t-foreach="state.data.activity" t-as="item" t-key="item_index">
-                                <div class="activity-item">
-                                    <div t-att-class="'activity-icon icon-' + item.type">
-                                        <i t-att-class="'fa ' + item.icon"/>
-                                    </div>
-                                    <div class="activity-details">
-                                        <div class="activity-title" t-esc="item.title"/>
-                                        <div class="activity-sub" t-esc="item.subtitle"/>
-                                    </div>
-                                    <div class="activity-right">
-                                        <div class="activity-amount">
-                                            <t t-esc="formatAmount(item.amount)"/>
+                            <div class="orders-list" style="flex:1; overflow-y:auto; padding-right:4px;">
+                                <t t-foreach="state.recentActivities" t-as="order" t-key="order.id">
+                                    <div class="order-item">
+                                        <div class="order-icon">
+                                            <i t-attf-class="fa #{order.status == 'draft' ? 'fa-fire' : 'fa-check'}"/>
                                         </div>
-                                        <div class="activity-date" t-esc="item.date"/>
+                                        <div class="order-details">
+                                            <div class="order-id"><t t-esc="order.name"/></div>
+                                            <div class="order-meta"><t t-esc="order.table || 'Walk-in'"/> • <t t-esc="order.amount"/></div>
+                                        </div>
+                                        <div t-attf-class="order-status #{order.status == 'draft' ? 'status-badge-kitchen' : 'status-badge-ready'}">
+                                            <t t-esc="order.status == 'draft' ? 'Kitchen' : 'Ready'"/>
+                                        </div>
                                     </div>
-                                </div>
-                            </t>
-                            <div t-if="state.data.activity.length === 0" class="no-activity">
-                                <i class="fa fa-inbox"/>
-                                No recent activity
+                                </t>
+                                <!-- Dummy data if empty -->
+                                <t t-if="state.recentActivities.length === 0">
+                                    <div class="order-item">
+                                        <div class="order-icon"><i class="fa fa-fire"/></div>
+                                        <div class="order-details"><div class="order-id">Order #1042</div><div class="order-meta">Table 102 • $85.50</div></div>
+                                        <div class="order-status status-badge-kitchen">Kitchen</div>
+                                    </div>
+                                    <div class="order-item">
+                                        <div class="order-icon"><i class="fa fa-check"/></div>
+                                        <div class="order-details"><div class="order-id">Order #1041</div><div class="order-meta">Table 106 • $120.00</div></div>
+                                        <div class="order-status status-badge-ready">Ready</div>
+                                    </div>
+                                    <div class="order-item">
+                                        <div class="order-icon"><i class="fa fa-star"/></div>
+                                        <div class="order-details"><div class="order-id">Order #1040</div><div class="order-meta">Takeaway • $45.00</div></div>
+                                        <div class="order-status status-badge-new">New</div>
+                                    </div>
+                                </t>
                             </div>
                         </div>
+
                     </div>
 
-                </div>
+                    <!-- BOTTOM GRID (Chart + Actions) -->
+                    <div class="bottom-grid">
+                        
+                        <!-- REVENUE CHART -->
+                        <div class="glass-panel">
+                            <div class="panel-header">
+                                <div class="panel-title">Revenue Analytics</div>
+                                <div class="zone-tabs">
+                                    <div class="zone-tab active" style="padding:4px 10px; font-size:11px;">Today</div>
+                                    <div class="zone-tab" style="padding:4px 10px; font-size:11px;">Week</div>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas t-ref="revenueChartCanvas"/>
+                            </div>
+                        </div>
 
-                <!-- Footer -->
-                <div class="dashboard-footer">
-                    <span>Last updated: <t t-esc="state.lastUpdated"/></span>
-                </div>
+                        <!-- QUICK ACTIONS -->
+                        <div class="glass-panel">
+                            <div class="panel-header" style="margin-bottom:16px;">
+                                <div class="panel-title">Quick Actions</div>
+                            </div>
+                            <div class="quick-actions">
+                                <div class="action-button primary">
+                                    <i class="fa fa-plus-circle"/>
+                                    <span>New Order</span>
+                                </div>
+                                <div class="action-button">
+                                    <i class="fa fa-money"/>
+                                    <span>Quick Bill</span>
+                                </div>
+                                <div class="action-button">
+                                    <i class="fa fa-calendar-check-o"/>
+                                    <span>Reservations</span>
+                                </div>
+                                <div class="action-button">
+                                    <i class="fa fa-print"/>
+                                    <span>Print Z-Report</span>
+                                </div>
+                            </div>
+                        </div>
 
+                    </div>
+                </main>
             </div>
         </div>
     </t>
-
-        </templates>
+</templates>
